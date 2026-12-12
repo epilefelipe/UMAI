@@ -27,6 +27,7 @@ validation/
   simulate.py                Simulación reproducible (H1–H3)
   protocolo-piloto.md        Protocolo del piloto con evaluadores humanos
   results/                   Resultados generados por simulate.py
+  math/                      Piloto con problemas matematicos (C objetivo)
 ```
 
 ## Validación

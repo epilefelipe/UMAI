@@ -1,0 +1,103 @@
+[
+  {
+    "id": "mat-01",
+    "pregunta": "¿Cuánto suma 1 + 2 + 3 + ... + 100?",
+    "respuesta": "5050",
+    "solucion": [
+      "Empareja el primero con el último: 1+100 = 101.",
+      "Hay 100 números, es decir, 50 parejas.",
+      "Total: 50 × 101 = 5050."
+    ]
+  },
+  {
+    "id": "mat-02",
+    "pregunta": "¿Cuál es la suma de todos los números primos menores que 50?",
+    "respuesta": "328",
+    "solucion": [
+      "Los primos menores que 50 son 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 y 47.",
+      "Se suman en orden: 2+3+5+7+11+13+17+19+23+29+31+37+41+43+47.",
+      "El total es 328."
+    ]
+  },
+  {
+    "id": "mat-03",
+    "pregunta": "¿Cuántas palabras distintas se forman al ordenar las letras de UMAI (todas diferentes)?",
+    "respuesta": "24",
+    "solucion": [
+      "Son 4 letras todas distintas, sin repetición.",
+      "El número de ordenaciones es 4! = 4×3×2×1.",
+      "4! = 24."
+    ]
+  },
+  {
+    "id": "mat-04",
+    "pregunta": "¿Cuántos ceros finales tiene 100! (factorial de 100)?",
+    "respuesta": "24",
+    "solucion": [
+      "Cada cero final proviene de un factor 10 = 2×5.",
+      "En 100! hay más factores 2 que 5, así que cuentan los factores 5.",
+      "Múltiplos de 5: ⌊100/5⌋ = 20. Múltiplos de 25 aportan un 5 extra: ⌊100/25⌋ = 4.",
+      "Total: 20 + 4 = 24 ceros."
+    ]
+  },
+  {
+    "id": "mat-05",
+    "pregunta": "¿Cuántos divisores positivos tiene 360?",
+    "respuesta": "24",
+    "solucion": [
+      "Factoriza: 360 = 2^3 × 3^2 × 5^1.",
+      "El número de divisores es el producto de (exponente+1).",
+      "(3+1)(2+1)(1+1) = 4×3×2.",
+      "= 24 divisores."
+    ]
+  },
+  {
+    "id": "mat-06",
+    "pregunta": "Resuelve 2x + 3 = 11.",
+    "respuesta": "4",
+    "solucion": [
+      "Resta 3 en ambos lados: 2x = 8.",
+      "Divide entre 2: x = 4."
+    ]
+  },
+  {
+    "id": "mat-07",
+    "pregunta": "¿Cuál es el máximo común divisor de 84 y 132?",
+    "respuesta": "12",
+    "solucion": [
+      "Factoriza: 84 = 2^2 × 3 × 7 y 132 = 2^2 × 3 × 11.",
+      "Factores comunes con menor exponente: 2^2 × 3.",
+      "2^2 × 3 = 12."
+    ]
+  },
+  {
+    "id": "mat-08",
+    "pregunta": "¿Cuál es la probabilidad de obtener suma 7 al lanzar dos dados de 6 caras?",
+    "respuesta": "1/6",
+    "solucion": [
+      "Hay 6×6 = 36 resultados posibles.",
+      "Las parejas que suman 7 son (1,6),(2,5),(3,4),(4,3),(5,2),(6,1): 6 casos.",
+      "Probabilidad = 6/36 = 1/6."
+    ]
+  },
+  {
+    "id": "mat-09",
+    "pregunta": "¿Cuánto es 7^100 módulo 5?",
+    "respuesta": "1",
+    "solucion": [
+      "7 ≡ 2 (mod 5).",
+      "Las potencias de 2 módulo 5 se repiten cada 4: 2,4,3,1.",
+      "100 es múltiplo de 4, así que 2^100 ≡ 1 (mod 5)."
+    ]
+  },
+  {
+    "id": "mat-10",
+    "pregunta": "¿Cuál es la suma de los dígitos de 2^10?",
+    "respuesta": "7",
+    "solucion": [
+      "2^10 = 1024.",
+      "Suma de dígitos: 1+0+2+4.",
+      "= 7."
+    ]
+  }
+]
