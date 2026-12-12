@@ -1,0 +1,24 @@
+{
+  "id": "umai-2026-0001",
+  "date": "2026-12-12T10:00:00Z",
+  "change": "Add email validation to the sign-up form",
+  "diff": "commit:abc1234",
+  "verification": {
+    "command": "npm test -- signup",
+    "result": "pass",
+    "C": 100
+  },
+  "explanation": [
+    "A function was added that checks the email format before submitting.",
+    "It is called from the form when the user tries to sign up.",
+    "If the email is invalid, a message is shown and the form is not submitted."
+  ],
+  "teach_back": {
+    "level": 3,
+    "evaluator": "evaluator-1",
+    "E": 75
+  },
+  "A": 75,
+  "D": 25,
+  "notes": "Understands the flow; does not yet anticipate edge cases such as invalid domains."
+}

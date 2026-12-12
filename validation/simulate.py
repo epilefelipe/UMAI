@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""UMAI v0.1 - Simulacion de validacion.
+"""UMAI v0.1 - Validation simulation.
 
-Evalua si la unidad UMAI (A = min(C, E), D = C - E) se comporta como se espera:
+Evaluates whether the UMAI unit (A = min(C, E), D = C - E) behaves as expected:
 
-  H1 (fiabilidad): dos evaluadores de E coinciden (kappa cuadratica >= 0.7).
-  H2 (validez discriminante): A distingue avances comprendidos de no
-      comprendidos mejor que C por si sola (AUC).
-  H3 (valor anadido): D = C - E detecta avances que C sobrecuenta.
+  H1 (reliability): two evaluators of E agree (quadratic kappa >= 0.7).
+  H2 (discriminant validity): A separates comprehended from non-comprehended
+      advances better than C alone (AUC).
+  H3 (added value): D = C - E detects advances that C overcounts.
 
-ADVERTENCIA: es una SIMULACION para verificar consistencia interna y
-discriminacion del diseno. NO sustituye un piloto con evaluadores humanos.
+WARNING: this is a SIMULATION to verify the internal consistency and
+discrimination of the design. It does NOT replace a pilot with human raters.
 """
 
 import csv
@@ -27,7 +27,7 @@ def clip(x, lo, hi):
 
 
 def auc(scores, labels):
-    """Area bajo la curva ROC via comparaciones por pares."""
+    """Area under the ROC curve via pairwise comparisons."""
     pos = [s for s, l in zip(scores, labels) if l == 1]
     neg = [s for s, l in zip(scores, labels) if l == 0]
     if not pos or not neg:
@@ -42,8 +42,8 @@ def auc(scores, labels):
     return wins / (len(pos) * len(neg))
 
 
-def cohen_kappa_quadratic(a, b, k=5):
-    """Kappa de Cohen con pesos cuadraticos para niveles 0..k-1."""
+def quadratic_kappa(a, b, k=5):
+    """Cohen's kappa with quadratic weights for levels 0..k-1."""
     n = len(a)
     obs = [[0] * k for _ in range(k)]
     for x, y in zip(a, b):
@@ -71,9 +71,9 @@ def generate(scenario, n=N, seed=SEED):
         understood = 1 if rng.random() < 0.6 else 0
         true_level = rng.choice([3, 4, 4]) if understood else rng.choice([0, 1, 2])
 
-        if scenario == "desacoplado":
+        if scenario == "decoupled":
             c = rng.uniform(55, 100)
-        else:  # acoplado: la capacidad correlaciona con la comprension
+        else:  # coupled: capability correlates with comprehension
             base = {0: 50, 1: 65, 2: 75, 3: 90, 4: 97}[true_level]
             c = clip(rng.gauss(base, 7), 0, 100)
 
@@ -113,44 +113,44 @@ def analyze(rows):
 
     return {
         "n": len(rows),
-        "kappa_E": round(cohen_kappa_quadratic([r["r1"] for r in rows], [r["r2"] for r in rows]), 3),
+        "kappa_E": round(quadratic_kappa([r["r1"] for r in rows], [r["r2"] for r in rows]), 3),
         "auc_C": round(auc(c_scores, labels), 3),
         "auc_A": round(auc(a_scores, labels), 3),
-        "mean_A_entendidos": round(sum(r["A"] for r in understood) / len(understood), 2),
-        "mean_A_no_entendidos": round(sum(r["A"] for r in not_understood) / len(not_understood), 2),
-        "mean_D_entendidos": round(sum(r["D"] for r in understood) / len(understood), 2),
-        "mean_D_no_entendidos": round(sum(r["D"] for r in not_understood) / len(not_understood), 2),
-        "sobreconteo_C": len(overcounted),
-        "sobreconteo_C_pct": round(100 * len(overcounted) / len(not_understood), 1),
-        "corregidos_por_A": len(corrected),
-        "corregidos_por_A_pct": round(100 * len(corrected) / len(overcounted), 1) if overcounted else 0.0,
+        "mean_A_understood": round(sum(r["A"] for r in understood) / len(understood), 2),
+        "mean_A_not_understood": round(sum(r["A"] for r in not_understood) / len(not_understood), 2),
+        "mean_D_understood": round(sum(r["D"] for r in understood) / len(understood), 2),
+        "mean_D_not_understood": round(sum(r["D"] for r in not_understood) / len(not_understood), 2),
+        "overcount_C": len(overcounted),
+        "overcount_C_pct": round(100 * len(overcounted) / len(not_understood), 1),
+        "corrected_by_A": len(corrected),
+        "corrected_by_A_pct": round(100 * len(corrected) / len(overcounted), 1) if overcounted else 0.0,
     }
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     all_results = {}
-    for scenario in ("desacoplado", "acoplado"):
+    for scenario in ("decoupled", "coupled"):
         rows = generate(scenario)
         all_results[scenario] = analyze(rows)
-        with open(OUT / f"registros-{scenario}.csv", "w", newline="", encoding="utf-8") as f:
+        with open(OUT / f"records-{scenario}.csv", "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             writer.writeheader()
             writer.writerows(rows)
 
-    with open(OUT / "resultados.json", "w", encoding="utf-8") as f:
+    with open(OUT / "results.json", "w", encoding="utf-8") as f:
         json.dump(all_results, f, ensure_ascii=False, indent=2)
 
-    print("UMAI v0.1 - Simulacion de validacion")
-    print(f"Semilla={SEED}  N por escenario={N}\n")
+    print("UMAI v0.1 - Validation simulation")
+    print(f"Seed={SEED}  N per scenario={N}\n")
     for scenario, r in all_results.items():
         print(f"[{scenario}]")
-        print(f"  H1 fiabilidad: kappa(E) = {r['kappa_E']}  (meta >= 0.7)")
-        print(f"  H2 discriminacion: AUC(C) = {r['auc_C']}  AUC(A) = {r['auc_A']}")
-        print(f"  A medio: entendidos={r['mean_A_entendidos']}  no entendidos={r['mean_A_no_entendidos']}")
-        print(f"  D medio: entendidos={r['mean_D_entendidos']}  no entendidos={r['mean_D_no_entendidos']}")
-        print(f"  H3 sobreconteo de C: {r['sobreconteo_C']} avances ({r['sobreconteo_C_pct']}% de no entendidos)")
-        print(f"     corregidos por A (A<75): {r['corregidos_por_A']} ({r['corregidos_por_A_pct']}%)\n")
+        print(f"  H1 reliability: kappa(E) = {r['kappa_E']}  (target >= 0.7)")
+        print(f"  H2 discrimination: AUC(C) = {r['auc_C']}  AUC(A) = {r['auc_A']}")
+        print(f"  mean A: understood={r['mean_A_understood']}  not understood={r['mean_A_not_understood']}")
+        print(f"  mean D: understood={r['mean_D_understood']}  not understood={r['mean_D_not_understood']}")
+        print(f"  H3 C overcount: {r['overcount_C']} advances ({r['overcount_C_pct']}% of not understood)")
+        print(f"     corrected by A (A<75): {r['corrected_by_A']} ({r['corrected_by_A_pct']}%)\n")
 
 
 if __name__ == "__main__":

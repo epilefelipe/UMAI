@@ -1,59 +1,59 @@
-# Piloto con problemas matemáticos
+# Math-Problem Pilot
 
-Los problemas matemáticos resueltos son el corpus ideal para validar UMAI:
+Solved math problems are the ideal corpus for validating UMAI:
 
-- **C es objetivo:** la respuesta es correcta o no (sin ambigüedad).
-- **E es medible:** la persona explica el procedimiento y se puntúa con la rúbrica.
+- **C is objective:** the answer is either correct or not (no ambiguity).
+- **E is measurable:** the person explains the procedure and it is scored with the rubric.
 
-## Por qué este piloto demuestra la unidad
+## Why this pilot demonstrates the unit
 
-Todos los problemas de `problems.json` tienen respuesta verificada, así que `C = 100` en todos. Entonces **`C` sola no puede distinguirlos** — no aporta señal. La única información que diferencia un avance de otro es `E`. Si `A = min(C, E)` ordena los problemas de forma distinta según la comprensión, la unidad **aporta valor donde `C` es ciega**.
+Every problem in `problems.json` has a verified answer, so `C = 100` for all of them. Therefore **`C` alone cannot distinguish them** — it adds no signal. The only information that separates one advance from another is `E`. If `A = min(C, E)` orders the problems differently according to comprehension, the unit **adds value where `C` is blind**.
 
-## Archivos
+## Files
 
-- `problems.json` — 10 problemas originales con respuesta y solución paso a paso.
-- `gsm8k/problems.json` — 20 problemas de GSM8K (atribución en `gsm8k/LICENSE-ATTRIBUTION.md`).
-- `verificar.py` — recalcula cada respuesta original de forma independiente.
-- `evaluar.py` — asistente por terminal que muestra cada problema y guarda el nivel 0–4 (reanudable).
-- `evaluaciones.csv` — plantilla manual (`id,evaluador,nivel`).
-- `score.py` — calcula `A`, `D`, `kappa` y ordena por deuda.
+- `problems.json` — 10 original problems with answers and step-by-step solutions.
+- `gsm8k/problems.json` — 20 GSM8K problems (attribution in `gsm8k/LICENSE-ATTRIBUTION.md`).
+- `verify.py` — independently recomputes each original answer.
+- `evaluate.py` — terminal assistant that shows each problem and saves the 0–4 level (resumable).
+- `evaluations.csv` — manual template (`id,evaluator,level`).
+- `score.py` — computes `A`, `D`, `kappa`, and orders by debt.
 
-## Cómo ejecutar
+## How to run
 
-1. Verifica las respuestas originales:
-
-```bash
-python3 validation/math/verificar.py
-```
-
-2. Cada evaluador puntúa con el asistente (retoma donde se quedó si se corta):
+1. Verify the original answers:
 
 ```bash
-# corpus original
-python3 validation/math/evaluar.py --evaluador ana
-
-# corpus GSM8K
-python3 validation/math/evaluar.py --evaluador ana \
-  --problemas validation/math/gsm8k/problems.json \
-  --salida validation/math/evaluaciones-ana.csv
+python3 validation/math/verify.py
 ```
 
-El asistente muestra la solución de referencia y pide el nivel 0–4 (0 = no explica, 4 = reproduce y anticipa fallas).
+2. Each evaluator scores with the assistant (it resumes where it stopped if interrupted):
 
-3. Calcula la unidad combinando las hojas de los dos evaluadores:
+```bash
+# original corpus
+python3 validation/math/evaluate.py --evaluator ana
+
+# GSM8K corpus
+python3 validation/math/evaluate.py --evaluator ana \
+  --problems validation/math/gsm8k/problems.json \
+  --output validation/math/evaluations-ana.csv
+```
+
+The assistant shows the reference solution and asks for the 0–4 level (0 = does not explain, 4 = reproduces and anticipates failures).
+
+3. Compute the unit by combining the sheets of both evaluators:
 
 ```bash
 python3 validation/math/score.py \
-  --evaluaciones validation/math/evaluaciones-ana.csv \
-                 validation/math/evaluaciones-luis.csv
+  --evaluations validation/math/evaluations-ana.csv \
+                validation/math/evaluations-luis.csv
 ```
 
-## Interpretación
+## Interpretation
 
-- `A` alto y `D` bajo → problema comprendido.
-- `A` bajo y `D` alto → resuelto pero no entendido: **deuda de comprensión**.
-- `kappa ≥ 0.7` → los evaluadores son consistentes.
+- High `A` and low `D` → problem comprehended.
+- Low `A` and high `D` → solved but not understood: **comprehension debt**.
+- `kappa ≥ 0.7` → evaluators are consistent.
 
-## Advertencia
+## Warning
 
-Con `C` fija en 100 este piloto mide **discriminación por comprensión**, no la relación capacidad/comprensión. Para eso, usa problemas donde algunas soluciones fallen (`C < 100`); `score.py` acepta `--C` o se puede extender a un CSV de resultados por problema.
+With `C` fixed at 100, this pilot measures **discrimination by comprehension**, not the capability/comprehension relationship. For that, use problems where some solutions fail (`C < 100`); `score.py` accepts `--C` or can be extended to a per-problem results CSV.

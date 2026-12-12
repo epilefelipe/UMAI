@@ -1,41 +1,41 @@
-# Validación de UMAI
+# UMAI Validation
 
-Para decir que la unidad "sirve" hay que definir **qué** debe demostrar. UMAI se valida contra tres hipótesis falsables:
+To say the unit "works", we must define **what** it has to demonstrate. UMAI is validated against three falsifiable hypotheses:
 
-- **H1 — Fiabilidad:** dos evaluadores independientes puntúan `E` de forma consistente (`kappa ≥ 0.7`).
-- **H2 — Validez discriminante:** `A = min(C, E)` distingue avances comprendidos de no comprendidos mejor que `C` sola (mayor AUC).
-- **H3 — Valor añadido:** `D = C − E` detecta avances que `C` sobrecuenta (`C` alto con comprensión baja).
+- **H1 — Reliability:** two independent evaluators score `E` consistently (`kappa ≥ 0.7`).
+- **H2 — Discriminant validity:** `A = min(C, E)` separates comprehended from non-comprehended advances better than `C` alone (higher AUC).
+- **H3 — Added value:** `D = C − E` detects advances that `C` overcounts (high `C` with low comprehension).
 
-## Dos niveles de evidencia
+## Two levels of evidence
 
-| Nivel | Qué prueba | Herramienta |
+| Level | What it proves | Tool |
 |---|---|---|
-| Interno | Consistencia y discriminación del diseño | `simulate.py` |
-| Real | Validez empírica con personas | `protocolo-piloto.md` |
+| Internal | Consistency and discrimination of the design | `simulate.py` |
+| Real | Empirical validity with people | `pilot-protocol.md` |
 
-## Cómo ejecutar la simulación
+## How to run the simulation
 
 ```bash
 python3 validation/simulate.py
 ```
 
-Genera `validation/results/resultados.json` y un CSV por escenario. Semilla fija (`20261212`, `N=400`), por lo que es reproducible.
+It writes `validation/results/results.json` and one CSV per scenario. Fixed seed (`20261212`, `N=400`), so it is reproducible.
 
-## Resultados de la simulación
+## Simulation results
 
-| Escenario | kappa(E) | AUC(C) | AUC(A) | Sobreconteo de C | Corregido por A |
+| Scenario | kappa(E) | AUC(C) | AUC(A) | C overcount | Corrected by A |
 |---|---|---|---|---|---|
-| Desacoplado | 0.859 | 0.477 | **0.985** | 62.0% | 99.0% |
-| Acoplado | 0.862 | 0.988 | 0.983 | 23.0% | 89.5% |
+| Decoupled | 0.859 | 0.477 | **0.985** | 62.0% | 99.0% |
+| Coupled | 0.862 | 0.988 | 0.983 | 23.0% | 89.5% |
 
-- **H1:** se cumple en ambos escenarios (`kappa > 0.7`).
-- **H2:** cuando la capacidad no garantiza comprensión (*desacoplado*), `C` es casi azar (`AUC 0.477`) mientras `A` discrimina casi perfecto (`AUC 0.985`). Cuando van juntas (*acoplado*), `A` no empeora a `C`.
-- **H3:** la mayoría de los avances no comprendidos tenían `C ≥ 75`; `A` deja de contarlos en el 89–99% de los casos.
+- **H1:** met in both scenarios (`kappa > 0.7`).
+- **H2:** when capability does not guarantee comprehension (*decoupled*), `C` is near chance (`AUC 0.477`) while `A` discriminates almost perfectly (`AUC 0.985`). When they move together (*coupled*), `A` does not hurt `C`.
+- **H3:** most non-comprehended advances had `C ≥ 75`; `A` stops counting them in 89–99% of cases.
 
-## Advertencia
+## Warning
 
-La simulación **codifica la premisa** del marco (la capacidad puede crecer sin comprensión). Verifica que la lógica interna funciona y que la unidad aporta señal exactamente en el caso para el que fue diseñada, pero **no demuestra** la prevalencia real de ese caso. Esa prueba es el piloto con evaluadores humanos: ver `protocolo-piloto.md`.
+The simulation **encodes the premise** of the framework (capability can grow without comprehension). It verifies that the internal logic works and that the unit adds signal exactly in the case it was designed for, but it does **not** prove the real-world prevalence of that case. That proof is the human-rater pilot: see `pilot-protocol.md`.
 
-## Próximo paso
+## Next step
 
-Ejecutar el piloto con 10–20 avances reales y dos evaluadores. Si `AUC(A) ≤ AUC(C)` o `kappa < 0.7`, la unidad debe rediseñarse o recalibrarse.
+Run the pilot with 10–20 real advances and two evaluators. If `AUC(A) ≤ AUC(C)` or `kappa < 0.7`, the unit must be redesigned or recalibrated.
