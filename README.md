@@ -22,11 +22,20 @@ spec/
   registro.schema.json       Esquema JSON del registro de avances
 examples/
   registro-ejemplo.json      Ejemplo de registro válido
+validation/
+  README.md                  Validación interna y resultados
+  simulate.py                Simulación reproducible (H1–H3)
+  protocolo-piloto.md        Protocolo del piloto con evaluadores humanos
+  results/                   Resultados generados por simulate.py
 ```
+
+## Validación
+
+La unidad se evalúa con tres hipótesis falsables: fiabilidad entre evaluadores (`kappa`), validez discriminante (`A` vs `C`) y valor añadido (`D`). La simulación reproducible ya muestra que `A` discrimina cuando la capacidad crece sin comprensión (`AUC` 0.985 frente a 0.477 de `C`). La prueba empírica definitiva es el piloto descrito en `validation/protocolo-piloto.md`.
 
 ## Estado
 
-Versión **v0.1** (borrador). Pendiente: validación piloto y calibración de la rúbrica de comprensión.
+Versión **v0.1** (borrador). Validación interna completa; pendiente el piloto con evaluadores humanos y la calibración de la rúbrica de comprensión.
 
 ## Cómo citar
 
