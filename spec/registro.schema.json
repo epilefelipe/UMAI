@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/epilefelipe/UMAI/spec/registro.schema.json",
+  "title": "Registro de avance UMAI v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "fecha", "cambio", "verificacion", "explicacion", "teach_back", "A", "D"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "fecha": { "type": "string", "format": "date-time" },
+    "cambio": { "type": "string", "minLength": 1 },
+    "diff": { "type": "string" },
+    "verificacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resultado", "C"],
+      "properties": {
+        "comando": { "type": "string" },
+        "resultado": { "enum": ["pass", "fail", "parcial"] },
+        "C": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "explicacion": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "teach_back": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nivel", "E"],
+      "properties": {
+        "nivel": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "evaluador": { "type": "string" },
+        "E": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "A": { "type": "number", "minimum": 0, "maximum": 100 },
+    "D": { "type": "number", "minimum": -100, "maximum": 100 },
+    "notas": { "type": "string" }
+  }
+}
