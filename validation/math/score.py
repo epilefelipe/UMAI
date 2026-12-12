@@ -37,7 +37,7 @@ def main():
     base = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser()
     ap.add_argument("--problemas", default=str(base / "problems.json"))
-    ap.add_argument("--evaluaciones", default=str(base / "evaluaciones.csv"))
+    ap.add_argument("--evaluaciones", nargs="+", default=[str(base / "evaluaciones.csv")])
     ap.add_argument("--C", type=float, default=100.0)
     args = ap.parse_args()
 
@@ -45,8 +45,10 @@ def main():
     ids = [p["id"] for p in problemas]
 
     por_evaluador = {}
-    ev = Path(args.evaluaciones)
-    if ev.exists():
+    for ruta in args.evaluaciones:
+        ev = Path(ruta)
+        if not ev.exists():
+            continue
         with open(ev, encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 if not row.get("id") or row.get("nivel", "") == "":

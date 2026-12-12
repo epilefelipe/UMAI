@@ -11,33 +11,41 @@ Todos los problemas de `problems.json` tienen respuesta verificada, así que `C 
 
 ## Archivos
 
-- `problems.json` — 10 problemas con respuesta y solución paso a paso.
-- `verificar.py` — recalcula cada respuesta de forma independiente (garantiza que la clave es correcta).
-- `evaluaciones.csv` — plantilla para puntuar `E` (columnas `id,evaluador,nivel`).
+- `problems.json` — 10 problemas originales con respuesta y solución paso a paso.
+- `gsm8k/problems.json` — 20 problemas de GSM8K (atribución en `gsm8k/LICENSE-ATTRIBUTION.md`).
+- `verificar.py` — recalcula cada respuesta original de forma independiente.
+- `evaluar.py` — asistente por terminal que muestra cada problema y guarda el nivel 0–4 (reanudable).
+- `evaluaciones.csv` — plantilla manual (`id,evaluador,nivel`).
 - `score.py` — calcula `A`, `D`, `kappa` y ordena por deuda.
 
 ## Cómo ejecutar
 
-1. Verifica las respuestas:
+1. Verifica las respuestas originales:
 
 ```bash
 python3 validation/math/verificar.py
 ```
 
-2. Pide a dos personas que, para cada problema, expliquen la solución **sin ayuda** y puntúen con la rúbrica 0–4 (0 = no explica, 4 = reproduce y anticipa fallas). Registra en `evaluaciones.csv`:
-
-```csv
-id,evaluador,nivel
-mat-01,ana,4
-mat-01,luis,3
-mat-02,ana,3
-mat-02,luis,3
-```
-
-3. Calcula la unidad:
+2. Cada evaluador puntúa con el asistente (retoma donde se quedó si se corta):
 
 ```bash
-python3 validation/math/score.py
+# corpus original
+python3 validation/math/evaluar.py --evaluador ana
+
+# corpus GSM8K
+python3 validation/math/evaluar.py --evaluador ana \
+  --problemas validation/math/gsm8k/problems.json \
+  --salida validation/math/evaluaciones-ana.csv
+```
+
+El asistente muestra la solución de referencia y pide el nivel 0–4 (0 = no explica, 4 = reproduce y anticipa fallas).
+
+3. Calcula la unidad combinando las hojas de los dos evaluadores:
+
+```bash
+python3 validation/math/score.py \
+  --evaluaciones validation/math/evaluaciones-ana.csv \
+                 validation/math/evaluaciones-luis.csv
 ```
 
 ## Interpretación
