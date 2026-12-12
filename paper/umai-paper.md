@@ -2,6 +2,7 @@
 
 **Author:** epilefelipe (ORCID to be added)  
 **Version:** v0.1.0 — December 2026  
+**DOI:** 10.5281/zenodo.25133223  
 **License:** CC BY 4.0  
 **Availability:** https://github.com/epilefelipe/UMAI
 

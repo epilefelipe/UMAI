@@ -1,5 +1,7 @@
 # UMAI — Unit Metric AI
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133223.svg)](https://doi.org/10.5281/zenodo.25133223)
+
 **UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*) is a unit of measure for AI progress that counts an advance only when it is **verifiable** and **comprehensible** by a person.
 
 ## Paper
@@ -54,7 +56,7 @@ Version **v0.1.0** (draft/preprint). Internal validation complete; the human-rat
 
 ## How to cite
 
-> epilefelipe. *UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress*, v0.1.0. 2026. https://github.com/epilefelipe/UMAI
+> epilefelipe. *UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress*, v0.1.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.25133223
 
 ## License
 
