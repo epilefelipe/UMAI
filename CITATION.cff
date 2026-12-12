@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"
+abstract: "UMAI (Unit Metric AI) is a unit of measure for AI progress that counts an advance only when it is both verifiable and comprehensible. The measured advance is A = min(C, E) and the comprehension debt is D = C - E."
+authors:
+  - family-names: "epilefelipe"
+version: "0.1.0"
+date-released: "2026-12-12"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/epilefelipe/UMAI"
+keywords:
+  - "AI evaluation"
+  - "progress measurement"
+  - "human comprehension"
+  - "human-in-the-loop"
+  - "AI governance"
+  - "verification"
