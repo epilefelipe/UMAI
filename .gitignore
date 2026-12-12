@@ -16,3 +16,6 @@ __pycache__/
 # Temporary files
 *.tmp
 *.log
+
+# Build artifacts
+paper/umai-paper.html
