@@ -8,8 +8,9 @@ The repository already contains everything Zenodo needs:
 - `CITATION.cff` — citation metadata.
 - `LICENSE` (text/data, CC BY 4.0) and `LICENSE-CODE` (code, MIT).
 
-Before publishing, replace the author name and add an ORCID in `.zenodo.json`
-and `CITATION.cff`. Zenodo strongly recommends an ORCID for every creator.
+Author name and ORCID are already set in `.zenodo.json` and `CITATION.cff`.
+
+**v0.2.0 is meant to be published as a new version of record 25133223** (Zenodo: *New version* on the existing record), not as a new upload. Its metadata is in `.zenodo.json` (`isNewVersionOf: 10.5281/zenodo.25133223`). Do not publish until the owner approves.
 
 ## Option A — Manual upload (recommended for a preprint)
 
@@ -24,7 +25,7 @@ and `CITATION.cff`. Zenodo strongly recommends an ORCID for every creator.
    - Keywords: AI evaluation, progress measurement, human comprehension,
      human-in-the-loop, AI governance, verification.
    - Resource type: **Publication → Preprint**.
-   - Version: `0.1.0`. Language: English. License: **CC BY 4.0**.
+   - Version: `0.2.0` (`0.1.0` for the first release). Language: English. License: **CC BY 4.0**.
    - Related identifier: `https://github.com/epilefelipe/UMAI`.
 5. Optionally **reserve a DOI** first, then publish. Publishing mints the DOI.
 6. Copy the DOI badge and add it to `README.md`.
@@ -33,7 +34,7 @@ and `CITATION.cff`. Zenodo strongly recommends an ORCID for every creator.
 
 1. Log in to Zenodo, open **Settings → GitHub**, and enable the toggle for
    `epilefelipe/UMAI`.
-2. Create a **GitHub Release** with tag `v0.1.0` and release notes. Zenodo
+2. Create a **GitHub Release** with tag `v0.2.0` and release notes. Zenodo
    archives that snapshot and mints a DOI automatically, using `.zenodo.json`.
 3. Add the DOI badge to `README.md`.
 

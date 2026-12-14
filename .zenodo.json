@@ -1,25 +1,34 @@
 {
-  "title": "UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress",
-  "description": "<p>UMAI (Unit Metric AI) is a unit of measure for AI progress that counts an advance only when it is both <strong>verifiable</strong> and <strong>comprehensible</strong>. It models each advance on two axes — verified capability (C) and verified comprehension (E) — defines the measured advance as A = min(C, E), and treats D = C − E as a comprehension debt that triggers a decision lock with verdicts of advance, pause, or reject.</p><p>This record contains the paper (PDF and Markdown), the specification, the JSON record schema, and a reproducible validation package: a simulation against three falsifiable hypotheses and a math pilot with GSM8K.</p>",
+  "title": "UMAI: Measuring Comprehension Debt in AI-Assisted Software Development",
+  "description": "<p>UMAI (Unit Metric AI) is a per-change measure for AI-assisted software development. Each code change is scored on <strong>verified capability</strong> (C) and <strong>verified comprehension</strong> (E, the developer's teach-back explanation scored by independent raters on a 0–4 rubric). The counted advance is A = min(C, E); D = C − E is the comprehension debt, and a decision lock issues advance, pause or reject.</p><p>Version 0.2.0 (draft) narrows the scope of v0.1.0 to AI-assisted software development, presents the simulation only as an internal-consistency check (not evidence of validity), adds related work, and specifies a real pilot protocol with 20–30 code changes and two blind raters. <strong>The pilot has not been run; no pilot results exist.</strong></p>",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-12",
+  "publication_date": "2026-12-14",
   "creators": [
-    { "name": "epilefelipe" }
+    {
+      "name": "Abarzúa Herrera, Felipe Antonio",
+      "affiliation": "Independent researcher, Chile",
+      "orcid": "0009-0009-2060-8287"
+    }
   ],
   "keywords": [
-    "AI evaluation",
-    "progress measurement",
-    "human comprehension",
+    "AI-assisted programming",
+    "comprehension debt",
+    "program comprehension",
+    "teach-back",
     "human-in-the-loop",
-    "AI governance",
     "verification"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25133223",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
     {
       "identifier": "https://github.com/epilefelipe/UMAI",
       "relation": "isSupplementTo",

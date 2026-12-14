@@ -1,3 +1,5 @@
+> **Superseded in v0.2 by [`../pilot/README.md`](../pilot/README.md)**, which adds an independent comprehension criterion, blind raters and an analysis script. Kept for history.
+
 # UMAI Pilot Protocol (real-world validation)
 
 This protocol produces empirical evidence that the `um` unit works. The simulation (`simulate.py`) shows internal consistency; **this pilot shows real validity**.

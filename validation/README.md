@@ -32,7 +32,11 @@ It writes `validation/results/results.json` and one CSV per scenario. Fixed seed
 - **H2:** when capability does not guarantee comprehension (*decoupled*), `C` is near chance (`AUC 0.477`) while `A` discriminates almost perfectly (`AUC 0.985`). When they move together (*coupled*), `A` does not hurt `C`.
 - **H3:** most non-comprehended advances had `C ≥ 75`; `A` stops counting them in 89–99% of cases.
 
-## Warning
+## Warning (updated in v0.2)
+
+The simulation is an **internal-consistency and sanity check, not evidence of validity**. The latent non-comprehension label is read almost directly by the raters' scores, so the decoupled-scenario AUC of `A` is near-tautological, and in that scenario `C` is independent of the label by construction. The v0.2 real-pilot protocol is in `../pilot/`.
+
+Original note:
 
 The simulation **encodes the premise** of the framework (capability can grow without comprehension). It verifies that the internal logic works and that the unit adds signal exactly in the case it was designed for, but it does **not** prove the real-world prevalence of that case. That proof is the human-rater pilot: see `pilot-protocol.md`.
 

@@ -19,12 +19,14 @@ CSS = """
 @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
 body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10.8pt;
        line-height: 1.42; color: #111; max-width: 100%; }
+h1 ~ p { margin: 0 0 2pt 0; }
 h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 6pt 0; }
 h2 { font-size: 13pt; margin: 16pt 0 5pt 0; page-break-after: avoid; }
 h3 { font-size: 11.2pt; margin: 11pt 0 4pt 0; page-break-after: avoid; }
 p { margin: 0 0 7pt 0; text-align: justify; }
+h1 ~ p { margin: 0 0 7pt 0; }
 table { border-collapse: collapse; margin: 8pt 0; font-size: 9.5pt; page-break-inside: avoid; }
-th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th, td { border: 1px solid #999; padding: 3pt 4pt; text-align: left; vertical-align: top; font-size: 9pt; }
 th { background: #eee; }
 code { font-family: "Liberation Mono", monospace; font-size: 9pt; }
 pre { background: #f4f4f4; border: 1px solid #ddd; padding: 6pt; white-space: pre-wrap;
@@ -39,9 +41,10 @@ def main():
         SRC.read_text(encoding="utf-8"),
         extensions=["tables", "fenced_code", "sane_lists", "attr_list"],
     )
+    body = body.replace("<table>", '<table border="1" cellspacing="0" cellpadding="3" width="100%">')
     html = (
         "<!doctype html><html><head><meta charset=\"utf-8\">"
-        "<title>UMAI: Unit Metric AI</title>"
+        "<title>UMAI: Measuring Comprehension Debt in AI-Assisted Software Development</title>"
         f"<style>{CSS}</style></head><body>{body}</body></html>"
     )
     HTML.write_text(html, encoding="utf-8")
