@@ -4,7 +4,7 @@
 
 **ORCID:** [0009-0009-2060-8287](https://orcid.org/0009-0009-2060-8287) · **Contact:** felipe.abarzuah@gmail.com
 
-**Version:** v0.2.0 (draft) — December 2026
+**Version:** v0.2.0 — 14 December 2026
 
 **Previous version:** v0.1.0, DOI [10.5281/zenodo.25133223](https://doi.org/10.5281/zenodo.25133223) (*"UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"*)
 

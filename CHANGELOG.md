@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 (draft, unpublished)
+## v0.2.0 — 2026-12-14
 - **Reframed around the unit and the debt.** UMAI is presented as a proposed standard unit (um), defined as a metrological unit (definition, realization, reference standard, traceability, uncertainty), for the gap between AI progress and human understanding. Comprehension debt (D = C − E) is the central concept and headline contribution. New title.
 - **One human, one advance.** Every individual score belongs to one person and one advance. Debt proper D+ = max(0, C − E); surplus when E > C; identity A = C − D+.
 - **Humanity-level reading.** Population debt D_H as the expected D+ over a stated target population, estimated from a representative sample with a confidence interval; cumulative debt over a sequence of advances as a curve of AI progress against human understanding. An aggregate of individual measurements, not a team metric.
@@ -11,7 +11,7 @@
 - The simulation stays an internal-consistency check, not evidence of validity. Numbers unchanged and reproduced (seed 20261212).
 - Pilot protocol kept as the first calibration study; results pending; no data. pilot/analyze.py also reports D+.
 - Ethics: individual scores must not be used to rank or punish; population sampling requires informed consent and privacy.
-- Author line with full name, affiliation, ORCID and contact; version v0.2.0 (draft). README, CITATION.cff, .zenodo.json and PUBLISHING.md updated; v0.1.0 DOI 10.5281/zenodo.25133223 recorded as the previous version.
+- Author line with full name, affiliation, ORCID and contact; version v0.2.0. README, CITATION.cff, .zenodo.json and PUBLISHING.md updated; v0.1.0 DOI 10.5281/zenodo.25133223 recorded as the previous version.
 
 ## v0.1.0
 - First release, Zenodo 10.5281/zenodo.25133223.

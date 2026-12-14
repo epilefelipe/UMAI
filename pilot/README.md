@@ -1,4 +1,4 @@
-# UMAI Real-Pilot Protocol (v0.2 draft): first calibration study
+# UMAI Real-Pilot Protocol (v0.2.0): first calibration study
 
 **Status: NOT RUN. There is no pilot data in this repository.** This directory contains the protocol, a blank score sheet and the analysis script. The simulation in `validation/` checks internal consistency only; this pilot is the **first calibration study** of the proposed unit on its first application (AI-assisted code changes) and is what could show real validity. It does not estimate a population comprehension debt (that needs a representative sample, see the paper, Section 6), and it does not establish a reference standard for E (Section 7). It is a convenience sample used to calibrate the rubric.
 

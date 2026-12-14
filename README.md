@@ -1,6 +1,6 @@
 # UMAI — Unit Metric AI
 
-**UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding** — v0.2.0 (draft)
+**UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding** — v0.2.0
 Felipe Antonio Abarzúa Herrera · independent researcher, Chile · ORCID [0009-0009-2060-8287](https://orcid.org/0009-0009-2060-8287) · felipe.abarzuah@gmail.com
 
 > Previous version: v0.1.0, *"UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"*, [10.5281/zenodo.25133223](https://doi.org/10.5281/zenodo.25133223). The DOI of v0.2.0 does not exist yet.
@@ -74,7 +74,7 @@ The unit is evaluated against three falsifiable hypotheses: inter-rater reliabil
 
 ## Status
 
-Version **v0.2.0 (draft)**, not published. The human-rater pilot, rubric calibration and the reference standard for E are pending. See `CHANGELOG.md`.
+Version **v0.2.0** (14 December 2026). The human-rater pilot, rubric calibration and the reference standard for E are pending. See `CHANGELOG.md`.
 
 ## How to cite
 
