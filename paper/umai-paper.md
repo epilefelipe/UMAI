@@ -1,4 +1,4 @@
-# UMAI: Measuring Comprehension Debt in AI-Assisted Software Development
+# UMAI: A Unit Metric for Human Comprehension of AI-Assisted Changes
 
 **Author:** Felipe Antonio Abarzúa Herrera — Independent researcher, Chile
 
@@ -14,25 +14,25 @@
 
 ## Abstract
 
-Developers increasingly accept code written by AI assistants, and user studies report that people have trouble understanding and debugging that code and can be more confident in it than its security warrants. Passing tests shows that a change works; it does not show that anyone can explain, maintain or defend it. We present **UMAI** (*Unit Metric AI*), a per-change measure for AI-assisted software development. For each code change, UMAI records verified capability (C, the share of verifications that pass) and verified comprehension (E, the developer's teach-back explanation scored by independent raters on a 0–4 rubric mapped to 0–100). The counted advance is `A = min(C, E)`, the difference `D = C − E` is the *comprehension debt* of the change, and a decision lock issues one of three verdicts: advance, pause or reject. We specify the measurement protocol, the per-change record and the four conditions behind the lock (necessary, implementable, comprehensible, reversible).
+Developers increasingly accept code written by AI assistants, and user studies report that people have trouble understanding and debugging that code and can be more confident in it than its security warrants. Passing tests shows that a change works; it does not show that the person who accepted it understands it. We present **UMAI** (*Unit Metric AI*), a unit that measures how well **an individual human** understands each AI-assisted code change. For each code change, UMAI records verified capability (C, the share of verifications that pass) and verified comprehension (E, that person's teach-back explanation of the change, scored by independent raters on a 0–4 rubric mapped to 0–100). Each score belongs to one person and one change. The counted advance is `A = min(C, E)`, the difference `D = C − E` is that person's *comprehension debt* for the change, and a decision lock issues one of three verdicts: advance, pause or reject. We specify the measurement protocol, the per-change record and the four conditions behind the lock (necessary, implementable, comprehensible, reversible).
 
-Evidence is limited, and we say so. A synthetic simulation (seed 20261212, N = 400 per scenario) is used only as an internal-consistency and sanity check of the metric's arithmetic and of the kappa and AUC code. It is not evidence of validity: the simulated non-comprehension is read almost directly by E, so a high AUC for A when capability is independent of comprehension (0.985 vs. 0.477 for C) follows from the construction. In the coupled scenario A and C discriminate about equally (0.983 vs. 0.988), and the simulated inter-rater kappa is 0.859 and 0.862. We therefore specify a pilot with 20–30 real AI-assisted code changes, two blind raters and an independent comprehension criterion. **The pilot has not been run and no pilot results exist yet.** The general idea of measuring AI progress by what people can verify and understand is kept as future work.
+Evidence is limited, and we say so. A synthetic simulation (seed 20261212, N = 400 per scenario) is used only as an internal-consistency and sanity check of the metric's arithmetic and of the kappa and AUC code. It is not evidence of validity: the simulated non-comprehension is read almost directly by E, so a high AUC for A when capability is independent of comprehension (0.985 vs. 0.477 for C) follows from the construction. In the coupled scenario A and C discriminate about equally (0.983 vs. 0.988), and the simulated inter-rater kappa is 0.859 and 0.862. We therefore specify a pilot with 20–30 real AI-assisted code changes, two blind raters and an independent comprehension criterion. **The pilot has not been run and no pilot results exist yet.** The general idea of measuring AI progress by what an individual human can verify and understand is kept as future work.
 
-**Keywords:** AI-assisted programming, comprehension debt, program comprehension, teach-back, code review, human-in-the-loop, verification.
+**Keywords:** human comprehension, AI-assisted programming, comprehension debt, program comprehension, teach-back, code review, human-in-the-loop, verification.
 
 ## 1. Introduction
 
-AI coding assistants are widely used to write code that developers then commit. The assistants are useful, but their output is accepted under a specific risk: the developer may not understand what was accepted. Studies of assistants report that programmers had difficulty understanding, debugging and correcting generated code (Vaithilingam et al., 2022), that programmers must actively validate what the model suggests (Barke et al., 2023), that participants with an assistant wrote significantly less secure code while being more likely to believe it was secure (Perry et al., 2023), and that a large share of generated code in security-relevant scenarios was vulnerable (Pearce et al., 2022). A change can pass its tests and still be one that nobody on the team can explain.
+AI coding assistants are widely used to write code that developers then commit. The assistants are useful, but their output is accepted under a specific risk: the developer may not understand what was accepted. Studies of assistants report that programmers had difficulty understanding, debugging and correcting generated code (Vaithilingam et al., 2022), that programmers must actively validate what the model suggests (Barke et al., 2023), that participants with an assistant wrote significantly less secure code while being more likely to believe it was secure (Perry et al., 2023), and that a large share of generated code in security-relevant scenarios was vulnerable (Pearce et al., 2022). A change can pass its tests and still be one that the person who accepted it cannot explain.
 
-The usual signals do not capture this. Tests and benchmarks answer *does it work?*. Code review is, in practice, mostly an exercise in understanding the change (Bacchelli and Bird, 2013), but it rarely produces a recorded, comparable measure of how well the change is understood. Technical debt (Cunningham, 1992; Kruchten et al., 2012) describes the future cost of expedient design decisions, not the gap between what the code does and what the person who accepted it can explain.
+The usual signals do not capture this. Tests and benchmarks answer *does it work?*. Code review is, in practice, mostly an exercise in understanding the change (Bacchelli and Bird, 2013), but it rarely produces a recorded, comparable measure of how well the person who accepted the change understands it. Technical debt (Cunningham, 1992; Kruchten et al., 2012) describes the future cost of expedient design decisions, not the gap between what the code does and what the person who accepted it can explain.
 
-This paper proposes **UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*), a unit that counts a code change only when it is both verified and understood. For a change, `C` is verified capability and `E` is verified comprehension; the counted advance is `A = min(C, E)` and the *comprehension debt* is `D = C − E`. The symbol of the unit is `um`. A decision lock turns the measurement into a verdict (advance, pause, reject).
+This paper proposes **UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*), a unit that counts a code change only when it is both verified and understood by the person being measured. UMAI measures the comprehension of **one individual human about one change**; it does not measure the comprehension of a team or an organization. For a change and a person, `C` is verified capability and `E` is that person's verified comprehension; the counted advance is `A = min(C, E)` and the *comprehension debt* is `D = C − E`. The symbol of the unit is `um`. A decision lock turns the measurement into a verdict (advance, pause, reject).
 
-Version v0.1.0 presented UMAI as a general measure of AI progress. In v0.2.0 we narrow the scope to the case where the construct is concrete and measurable today: **per-change measurement in AI-assisted software development**. The broader framing is kept in Section 12 as future work.
+Version v0.1.0 presented UMAI as a general measure of AI progress. In v0.2.0 we narrow the scope to the case where the construct is concrete and measurable today: **the individual human's comprehension of each change in AI-assisted software development**. The broader framing is kept in Section 12 as future work.
 
 Our contributions are:
 
-1. A per-change unit with two axes and a minimum-based aggregation, plus a decision lock with explicit verdicts.
+1. A per-change, per-person unit with two axes and a minimum-based combination, plus a decision lock with explicit verdicts.
 2. A measurement protocol that combines automated verification with teach-back scored by independent raters on an anchored rubric.
 3. An honest validation design: a simulation used as a consistency check, and a pre-specified pilot protocol with real changes, blind raters and an independent comprehension criterion.
 
@@ -50,7 +50,7 @@ The debt metaphor was introduced by Cunningham (1992): shipping immature code is
 
 ### 2.3 Program comprehension and code review
 
-Program comprehension has a long research tradition, surveyed by Storey (2006), who reviews cognitive theories, tools and evaluation methods. Xia et al. (2018) measured program comprehension in a field study with professional developers, which supports comprehension as something that can be measured in practice. Bacchelli and Bird (2013) found that understanding the change is the central challenge of modern code review and that reviewers who lack familiarity with the code give shallower feedback. UMAI differs from review in that it asks the person who accepted the change to explain it, scores the explanation on a fixed rubric and records the result alongside the test evidence.
+Program comprehension has a long research tradition, surveyed by Storey (2006), who reviews cognitive theories, tools and evaluation methods. Xia et al. (2018) measured program comprehension in a field study with professional developers, which supports comprehension as something that can be measured in practice. Bacchelli and Bird (2013) found that understanding the change is the central challenge of modern code review and that reviewers who lack familiarity with the code give shallower feedback. UMAI differs from review in that it asks the individual person being measured to explain the change, scores the explanation on a fixed rubric and records the result alongside the test evidence.
 
 ### 2.4 Teach-back
 
@@ -90,7 +90,7 @@ The lock encodes a simple rule: do not merge because the assistant can produce i
 For a code change `a`, each axis lies on a 0–100 scale:
 
 - **Verified capability `C(a)`:** the degree to which the change achieves its goal, shown by tests or observable results.
-- **Verified comprehension `E(a)`:** the degree to which the developer who accepted the change explains and reproduces it without help.
+- **Verified comprehension `E(a)`:** the degree to which the individual person being measured explains and reproduces the change without help. Typically this is the developer who accepted the change.
 
 ### 4.2 Measured advance and debt
 
@@ -99,11 +99,11 @@ A(a) = min(C(a), E(a))
 D(a) = C(a) − E(a)
 ```
 
-The minimum is a deliberate and conservative choice: a change is only as real as its weakest axis. A correct but unexplained change cannot be maintained or defended; an understood but non-working change is not progress. A large positive `D` flags a change that tests accept but that its acceptor does not understand; a negative `D` means that the developer understands more than the tests verify, which points to a weak test suite.
+The minimum is a deliberate and conservative choice: a change is only as real as its weakest axis. A correct but unexplained change cannot be maintained or defended; an understood but non-working change is not progress. A large positive `D` flags a change that tests accept but that the person being measured does not understand; a negative `D` means that the person understands more than the tests verify, which points to a weak test suite.
 
 ### 4.3 Scale and the um
 
-`C`, `E` and `A` lie in [0, 100]. One unit, **1 um**, is one point of `min(C, E)` produced by a change that meets the four conditions. Total advance is the sum of `A` over recorded changes, and total debt the sum of `D` (or, for a team, its distribution). Like a physical unit, the um is defined by a reproducible procedure, published anchors and declared uncertainty (Section 5), not by a stored object.
+`C`, `E` and `A` lie in [0, 100]. One unit, **1 um**, is one point of `min(C, E)` produced by a change that meets the four conditions. For one person, the advance and debt across that person's recorded changes can be summed (the sum of `A` and of `D`); every score remains a score of that individual about one change. Like a physical unit, the um is defined by a reproducible procedure, published anchors and declared uncertainty (Section 5), not by a stored object.
 
 ## 5. Measurement Protocol
 
@@ -118,7 +118,7 @@ The minimum is a deliberate and conservative choice: a change is only as real as
 
 ### 5.2 Comprehension rubric
 
-The developer who accepted the change explains it with no AI assistant and no help. A 0–4 level is mapped to 0/25/50/75/100.
+The person being measured (typically the developer who accepted the change) explains it with no AI assistant and no help. A 0–4 level is mapped to 0/25/50/75/100.
 
 | Level | Score | Criterion |
 |---|---|---|
@@ -153,7 +153,7 @@ Two independent raters score the same sessions. Agreement is reported with a qua
 ### 6.1 Hypotheses
 
 - **H1, reliability:** two independent raters score `E` consistently (`kappa ≥ 0.7`).
-- **H2, discriminant validity:** `A` separates changes whose author does understand them from those whose author does not better than `C` alone (higher AUC).
+- **H2, discriminant validity:** `A` separates changes that the person being measured does understand from those that the person does not, better than `C` alone (higher AUC).
 - **H3, added value:** `D` identifies changes that `C` overcounts (high `C`, low comprehension).
 
 ### 6.2 Simulation as a sanity check
@@ -230,7 +230,7 @@ Consider two AI-generated changes that both pass their tests (`C = 100`). A rate
 
 UMAI reframes acceptance of AI-generated code as a two-axis quantity, with three consequences.
 
-First, it makes debt visible. A team can track `D` per change and over time, and see whether the volume of accepted AI-generated code is outrunning the team's understanding of it.
+First, it makes debt visible. For a given person, `D` shows, change by change, when what the person accepted with an AI assistant is ahead of what that person can explain.
 
 Second, it changes decisions. The lock turns measurement into action: a change with high debt is paused, not merged. That is a deliberately conservative stance, and it has a cost in speed that the pilot does not measure.
 
@@ -244,20 +244,20 @@ The simulation does not show that these benefits exist in practice. Whether teac
 - **Circularity risk.** If the comprehension criterion is too close to the teach-back, a positive result would again be partly tautological; hence the separate, third-party criterion in Section 7.4.
 - **Rater dependence.** `E` depends on raters, domain and anchors. Teach-back can be gamed by memorization or rehearsed explanations, and a fluent explanation may not reflect ability to modify the code.
 - **Capability depends on tests.** `C` is only as strong as the verification suite.
-- **Conservative aggregation.** The minimum may understate progress where capability and comprehension are tightly coupled.
+- **Conservative combination.** The minimum may understate progress where capability and comprehension are tightly coupled.
 - **Small pilot.** 20–30 changes give wide intervals; the pilot is exploratory.
 - **Generalization.** Developers' skill, the AI tool and the codebase all vary; results from a small sample will not transfer automatically.
 - **Related-work coverage.** The related work has not been produced with a systematic review (see the [CHECK] notes in Section 2).
 
 ## 11. Ethics and Governance
 
-UMAI is intended to support human judgment, not replace it. It should not be used to rank or penalize individual developers; the pilot uses consented participants, and raters and analysts see disaggregated results. Code from third parties or employers must only be used with permission. UMAI does not certify safety or compliance: it measures whether a change is verified and understood, which is necessary but not sufficient for responsible deployment.
+UMAI measures an individual human's comprehension, so its scores concern identifiable people. It is intended to support human judgment, not replace it. It should not be used to rank, evaluate or penalize the person measured; the pilot uses consented participants, and scores should be kept private to the study and the person concerned. Code from third parties or employers must only be used with permission. UMAI does not certify safety or compliance: it measures whether a change is verified and understood, which is necessary but not sufficient for responsible deployment.
 
 ## 12. Conclusion and Future Work
 
-We presented UMAI as a per-change measure of comprehension debt in AI-assisted software development, and we corrected the previous version's presentation of a synthetic simulation as validation. The next step is to run the pilot of Section 7 and report the results, whatever they are.
+We presented UMAI as a per-change measure of an individual human's comprehension debt in AI-assisted software development, and we corrected the previous version's presentation of a synthetic simulation as validation. The next step is to run the pilot of Section 7 and report the results, whatever they are.
 
-Beyond that, the original ambition of v0.1.0 remains as future work: a general unit for AI progress that counts an advance only when it is verifiable and comprehensible. This would require extending the construct beyond code changes (for example to model capabilities or research results), defining team- and organization-level aggregation where debt accumulates over many changes, and integrating the record with governance workflows. None of this is supported by evidence yet.
+Beyond that, the original ambition of v0.1.0 remains as future work: a general unit for AI progress that counts an advance only when it is verifiable and comprehensible. This would require extending the construct beyond code changes (for example to model capabilities or research results), and integrating the record with governance workflows. None of this is supported by evidence yet.
 
 ## References
 
@@ -336,7 +336,8 @@ This is an illustrative example, not pilot data.
 
 ## Appendix C. Changes from v0.1.0
 
-- Scope narrowed from general AI progress to per-change measurement in AI-assisted software development; new title; the general framing moved to future work.
+- Scope narrowed from general AI progress to per-change measurement in AI-assisted software development; new title centred on human comprehension; the general framing moved to future work.
+- Framing clarified: UMAI measures one individual human's comprehension of each change, not that of a team or an organization; team-level wording removed.
 - The simulation is now presented as an internal-consistency check, not as evidence of validity; all numbers are unchanged and were reproduced.
 - Related work extended with verified references on technical debt, AI-assisted programming, program comprehension, code review and teach-back.
 - New Section 7 and the `pilot/` directory: a real-pilot protocol with an independent criterion; results marked as pending.

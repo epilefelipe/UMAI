@@ -1,13 +1,13 @@
 # UMAI — Unit Metric AI
 
-**UMAI: Measuring Comprehension Debt in AI-Assisted Software Development** — v0.2.0 (draft)
+**UMAI: A Unit Metric for Human Comprehension of AI-Assisted Changes** — v0.2.0 (draft)
 Felipe Antonio Abarzúa Herrera · independent researcher, Chile · ORCID [0009-0009-2060-8287](https://orcid.org/0009-0009-2060-8287) · felipe.abarzuah@gmail.com
 
 > Previous version: v0.1.0, *"UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"*, [10.5281/zenodo.25133223](https://doi.org/10.5281/zenodo.25133223). The DOI of v0.2.0 does not exist yet.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133223.svg)](https://doi.org/10.5281/zenodo.25133223)
 
-**UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*) is a per-change measure for **AI-assisted software development**: a code change counts only when it is **verified** (tests pass) and **comprehended** (the developer who accepted it can explain it, scored by independent raters). The general idea of measuring AI progress this way is kept as future work.
+**UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*) measures how well **an individual human** understands each AI-assisted code change: a change counts only when it is **verified** (tests pass) and **comprehended by that person** (the person who accepted it can explain it, scored by independent raters). Each score belongs to one person and one change; UMAI does not measure the comprehension of a team or an organization. The general idea of measuring AI progress this way is kept as future work.
 
 ## Paper
 
@@ -18,7 +18,7 @@ Felipe Antonio Abarzúa Herrera · independent researcher, Chile · ORCID [0009-
 
 ## Core idea
 
-Tests show that AI-generated code works, not that anyone understands it. UMAI adds a second condition: if the developer cannot explain the change, it does not count. A decision lock issues advance, pause or reject.
+Tests show that AI-generated code works, not that the person who accepted it understands it. UMAI adds a second condition: if the developer cannot explain the change, it does not count. A decision lock issues advance, pause or reject.
 
 - Verified capability: `C`
 - Verified comprehension: `E`

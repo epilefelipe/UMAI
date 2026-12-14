@@ -4,12 +4,12 @@
 
 ## Objective
 
-Test, on real AI-assisted code changes, whether UMAI is (H1) reliable across raters, (H2) better than capability alone at separating changes whose author understands them from those whose author does not, and (H3) able to flag changes that tests accept but their author does not understand.
+Test, on real AI-assisted code changes, whether UMAI is (H1) reliable across raters, (H2) better than capability alone at separating changes that the individual person being measured understands from those that the person does not, and (H3) able to flag changes that tests accept but that person does not understand. Each score belongs to one person and one change.
 
 ## Sample
 
 - **20–30 real code changes** (commits or pull requests) in which an AI assistant wrote a substantial part of the diff.
-- At least **3 developers** and **2 repositories or domains**.
+- At least **3 developers** and **2 repositories or domains**. Each developer explains their own changes; scores are per person and per change.
 - Include changes with some failing verifications as well as passing ones, so that `C` is not constant. If every change has C = 100, AUC(C) is 0.5 by construction and H2 is not informative.
 - Only use code whose owner has consented to its use in the study (own code or open source).
 - Freeze every change as an immutable diff (commit hash) before any session.
