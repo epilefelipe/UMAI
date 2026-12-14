@@ -1,13 +1,15 @@
 # UMAI — Unit Metric AI
 
-**UMAI: A Unit Metric for Human Comprehension of AI-Assisted Changes** — v0.2.0 (draft)
+**UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding** — v0.2.0 (draft)
 Felipe Antonio Abarzúa Herrera · independent researcher, Chile · ORCID [0009-0009-2060-8287](https://orcid.org/0009-0009-2060-8287) · felipe.abarzuah@gmail.com
 
 > Previous version: v0.1.0, *"UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"*, [10.5281/zenodo.25133223](https://doi.org/10.5281/zenodo.25133223). The DOI of v0.2.0 does not exist yet.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133223.svg)](https://doi.org/10.5281/zenodo.25133223)
 
-**UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*) measures how well **an individual human** understands each AI-assisted code change: a change counts only when it is **verified** (tests pass) and **comprehended by that person** (the person who accepted it can explain it, scored by independent raters). Each score belongs to one person and one change; UMAI does not measure the comprehension of a team or an organization. The general idea of measuring AI progress this way is kept as future work.
+**UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*) is a **proposal for a standard unit, symbol `um`**, defined the way a metrological unit is (definition, realization, reference standard, traceability, uncertainty), to measure the gap between **AI progress** and **human understanding**. That gap is the **comprehension debt**. The idea is that the um should do for this gap what the centimetre does for length.
+
+> **Status of the proposal:** the unit is a proposal, not an established standard. The central unsolved problem is the **reference standard for E** (comprehension): today it depends on the rater and the rubric is ordinal. The term "comprehension debt" already has prior informal and qualitative uses in software engineering (see the paper, Section 2.2); we do not claim to have coined it. No pilot data exist.
 
 ## Paper
 
@@ -18,13 +20,20 @@ Felipe Antonio Abarzúa Herrera · independent researcher, Chile · ORCID [0009-
 
 ## Core idea
 
-Tests show that AI-generated code works, not that the person who accepted it understands it. UMAI adds a second condition: if the developer cannot explain the change, it does not count. A decision lock issues advance, pause or reject.
+**One human, one advance.** For one person `p` and one AI advance `a`:
 
-- Verified capability: `C`
-- Verified comprehension: `E`
-- Measured advance (per change): `A = min(C, E)`
-- Comprehension debt: `D = C − E`
-- Unit: `1 um = 1 point of min(C, E)` produced by a change that meets the four conditions (necessary, implementable, comprehensible, reversible).
+- `C(a)`: what the advance **verifiably does** (tests or other verification), 0–100 um.
+- `E(p, a)`: that person's **verified comprehension** (teach-back scored on an anchored 0–4 rubric by independent raters), 0–100 um.
+- `A = min(C, E)`: the counted advance.
+- **Comprehension debt** `D = C − E` (signed). The debt proper is `D⁺ = max(0, C − E)`; a negative value is a comprehension surplus. Identity: `A = C − D⁺`.
+
+Every individual score belongs to one person and one advance.
+
+**Humanity-level reading.** The population debt `D_H(a)` is the expected `D⁺` over a stated target population, estimated from a representative sample of individually measured people with a confidence interval (standard survey sampling). Summed over a sequence of advances it gives a curve of AI progress against human understanding over time. This is an aggregate of individual measurements, **not a team metric**.
+
+**Governance.** A decision lock (advance, pause, reject) turns the debt into a signal, together with four conditions: necessary, implementable, comprehensible, reversible.
+
+**First application.** AI-assisted code changes are the first and most measurable domain and the pilot setting; the unit is not limited to code. Science, medicine and public policy are future work with no claims.
 
 ## Structure
 
@@ -32,12 +41,13 @@ Tests show that AI-generated code works, not that the person who accepted it und
 pilot/
   README.md                 Real-pilot protocol (NOT RUN: no data yet)
   scores-template.csv       Blank score sheet (30 rows)
-  analyze.py                Weighted kappa, AUC, overcount, debt distribution
+  analyze.py                Weighted kappa, AUC, overcount, debt (D and D+) distribution
 paper/
   00-abstract.md            Paper abstract
   01-specification-v0.1.md  Unit definition, rubric, and protocol
   umai-paper.md             Full paper (Markdown source)
   umai-paper.pdf            Full paper (PDF)
+  fig-debt-curve.png        Schematic figure (hypothetical, not data)
   build.py                  Build PDF from Markdown
 spec/
   record.schema.json        JSON schema for advance records
@@ -57,20 +67,24 @@ PUBLISHING.md               Zenodo publishing steps
 
 ## Validation
 
-The unit is evaluated against three falsifiable hypotheses: inter-rater reliability (`kappa`), discriminant validity (`A` vs `C`), and added value (`D`).
+The unit is evaluated against three falsifiable hypotheses: inter-rater reliability (`kappa`), discriminant validity (`A` vs `C`), and added value (`D⁺`).
 
 - **Simulation (`validation/simulate.py`)** is an internal-consistency and sanity check only. The simulated non-comprehension is measured almost directly by `E`, so the decoupled-scenario result (`AUC` 0.985 for `A` vs. 0.477 for `C`) follows from the construction and is **not evidence of validity**. Numbers reproduced unchanged (seed 20261212, N = 400).
-- **Real pilot (`pilot/`)**: 20–30 real AI-assisted code changes, two blind raters and an independent comprehension criterion. **Not run yet; there is no pilot data.**
+- **Real pilot (`pilot/`)**: the first calibration study, with 20–30 real AI-assisted code changes, two blind raters and an independent comprehension criterion. **Not run yet; there is no pilot data.**
 
 ## Status
 
-Version **v0.2.0 (draft)**, not published. The human-rater pilot and rubric calibration are pending. See `CHANGELOG.md`.
+Version **v0.2.0 (draft)**, not published. The human-rater pilot, rubric calibration and the reference standard for E are pending. See `CHANGELOG.md`.
 
 ## How to cite
 
 > Abarzúa Herrera, F. A. *UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress*, v0.1.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.25133223
 >
 > (v0.2.0 is a draft; cite v0.1.0 until its own DOI is minted.)
+
+## Ethics
+
+Individual scores must not be used to rank, evaluate or punish people. Measuring people, including a population sample, requires informed consent and privacy protection (pseudonymization, restricted access, limited retention, aggregate publication).
 
 ## License
 

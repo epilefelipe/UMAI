@@ -1,6 +1,6 @@
 {
-  "title": "UMAI: A Unit Metric for Human Comprehension of AI-Assisted Changes",
-  "description": "<p>UMAI (Unit Metric AI) measures how well an individual human understands each AI-assisted code change. Each change is scored, for one person, on <strong>verified capability</strong> (C) and <strong>verified comprehension</strong> (E, that person's teach-back explanation of the change, scored by independent raters on a 0–4 rubric). The counted advance is A = min(C, E); D = C − E is the comprehension debt, and a decision lock issues advance, pause or reject.</p><p>Version 0.2.0 (draft) narrows the scope of v0.1.0 to AI-assisted software development, presents the simulation only as an internal-consistency check (not evidence of validity), adds related work, and specifies a real pilot protocol with 20–30 code changes and two blind raters. <strong>The pilot has not been run; no pilot results exist.</strong></p>",
+  "title": "UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding",
+  "description": "<p>UMAI (Unit Metric AI) proposes a standard unit, the <strong>um</strong>, defined as a metrological unit, to measure <strong>comprehension debt</strong>: the gap between what an AI advance verifiably does (C) and what a person demonstrably understands of it (E, a teach-back explanation scored by independent raters on a 0–4 rubric). For one person and one advance, A = min(C, E) and D = C − E. A population's debt is estimated from a representative sample of individually measured people, with a confidence interval, and summed over a sequence of advances it gives a curve of AI progress against human understanding. It is an aggregate of individual measurements, not a team metric.</p><p>This is a proposal. The central open problem, a reference standard for E, is unsolved. The term &quot;comprehension debt&quot; has prior informal and qualitative uses in software engineering and is not claimed as new. A simulation is only an internal-consistency check, and the pilot with AI-assisted code changes, the first application, <strong>has not been run; no pilot results exist</strong>.</p>",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-14",
@@ -12,12 +12,13 @@
     }
   ],
   "keywords": [
-    "AI-assisted programming",
     "comprehension debt",
-    "program comprehension",
+    "unit of measurement",
+    "metrology",
+    "human comprehension",
+    "AI progress",
     "teach-back",
-    "human-in-the-loop",
-    "verification"
+    "AI-assisted programming"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",

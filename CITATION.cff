@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "UMAI: A Unit Metric for Human Comprehension of AI-Assisted Changes"
-abstract: "UMAI (Unit Metric AI) measures how well an individual human understands each AI-assisted code change. Each change is scored, for one person, on verified capability (C) and verified comprehension (E, that person's teach-back explanation scored by independent raters); the counted advance is A = min(C, E) and the comprehension debt is D = C - E. The simulation is an internal-consistency check, not evidence of validity; the real pilot is pending."
+title: "UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding"
+abstract: "UMAI (Unit Metric AI) proposes a standard unit, the um, defined as a metrological unit, to measure comprehension debt: the gap between what an AI advance verifiably does (C) and what a person demonstrably understands of it (E, teach-back scored on a 0-4 rubric). For one person and one advance, A = min(C, E) and D = C - E. The population debt is estimated from a representative sample of individually measured people. The reference standard for E is an open, unsolved problem; the simulation is only an internal-consistency check and the pilot has not been run."
 authors:
   - family-names: "Abarzúa Herrera"
     given-names: "Felipe Antonio"
@@ -17,9 +17,10 @@ identifiers:
     value: "10.5281/zenodo.25133223"
     description: "Previous version (v0.1.0). The DOI of v0.2.0 will be added once it is published."
 keywords:
-  - "AI-assisted programming"
   - "comprehension debt"
-  - "program comprehension"
+  - "unit of measurement"
+  - "metrology"
+  - "human comprehension"
+  - "AI progress"
   - "teach-back"
-  - "human-in-the-loop"
-  - "verification"
+  - "AI-assisted programming"

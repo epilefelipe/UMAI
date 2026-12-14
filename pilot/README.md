@@ -1,6 +1,6 @@
-# UMAI Real-Pilot Protocol (v0.2 draft)
+# UMAI Real-Pilot Protocol (v0.2 draft): first calibration study
 
-**Status: NOT RUN. There is no pilot data in this repository.** This directory contains the protocol, a blank score sheet and the analysis script. The simulation in `validation/` checks internal consistency only; this pilot is what could show real validity.
+**Status: NOT RUN. There is no pilot data in this repository.** This directory contains the protocol, a blank score sheet and the analysis script. The simulation in `validation/` checks internal consistency only; this pilot is the **first calibration study** of the proposed unit on its first application (AI-assisted code changes) and is what could show real validity. It does not estimate a population comprehension debt (that needs a representative sample, see the paper, Section 6), and it does not establish a reference standard for E (Section 7). It is a convenience sample used to calibrate the rubric.
 
 ## Objective
 
@@ -49,7 +49,7 @@ python3 pilot/analyze.py                        # defaults: criterion threshold 
 python3 pilot/analyze.py --threshold 0.6        # only if fixed in advance
 ```
 
-Outputs: quadratic-weighted kappa between raters (H1); AUC of C, E and A for the criterion with bootstrap 95% intervals (H2); share of criterion-negative changes with C ≥ 75 that A does not count (H3); the distribution of D; and the list of rater disagreements of two or more levels.
+Outputs: quadratic-weighted kappa between raters (H1); AUC of C, E and A for the criterion with bootstrap 95% intervals (H2); share of criterion-negative changes with C ≥ 75 that A does not count (H3); the distribution of D (signed) and D+ = max(0, C − E) with the share of changes with a surplus (E > C); and the list of rater disagreements of two or more levels.
 
 For the math scaffold, `validation/math/score.py` still computes A, D and kappa from its own CSV. It has no data either.
 

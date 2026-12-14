@@ -4,6 +4,8 @@
 Pipeline: Markdown -> HTML (python-markdown) -> PDF (LibreOffice headless).
 Requires: python `markdown`, and `soffice` (LibreOffice) on PATH.
 """
+import base64
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -41,10 +43,19 @@ def main():
         SRC.read_text(encoding="utf-8"),
         extensions=["tables", "fenced_code", "sane_lists", "attr_list"],
     )
+    # Embed local images as data URIs so LibreOffice renders them in the PDF
+    def _inline(m):
+        f = BASE / m.group(2)
+        if not f.exists():
+            return m.group(0)
+        data = base64.b64encode(f.read_bytes()).decode("ascii")
+        return f'<img width="600" alt="{m.group(1)}" src="data:image/png;base64,{data}"'
+
+    body = re.sub(r'<img alt="([^"]*)" src="([^"]+\.png)"', _inline, body)
     body = body.replace("<table>", '<table border="1" cellspacing="0" cellpadding="3" width="100%">')
     html = (
         "<!doctype html><html><head><meta charset=\"utf-8\">"
-        "<title>UMAI: A Unit Metric for Human Comprehension of AI-Assisted Changes</title>"
+        "<title>UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding</title>"
         f"<style>{CSS}</style></head><body>{body}</body></html>"
     )
     HTML.write_text(html, encoding="utf-8")

@@ -13,7 +13,7 @@ and reports, using the same kappa and AUC code as validation/simulate.py:
 Derived per change:
   C = 100 * verifications_passed / verifications_total
   E = mean(rater1_level, rater2_level) * 25
-  A = min(C, E),  D = C - E
+  A = min(C, E),  D = C - E (signed),  D+ = max(0, D) (comprehension debt proper)
   understood = 1 if criterion_correct / criterion_total >= --threshold (default 0.8)
 
 Rows with any empty required field are skipped and counted. With no complete rows
@@ -124,6 +124,9 @@ def main():
     qs = statistics.quantiles(d, n=4) if len(d) >= 2 else [d[0]] * 3
     print(f"\nD = C - E: mean {statistics.mean(d):.1f}, min {min(d):.1f}, "
           f"quartiles {qs[0]:.1f} / {qs[1]:.1f} / {qs[2]:.1f}, max {max(d):.1f}")
+    dp = [max(0.0, x) for x in d]
+    sur = sum(1 for x in d if x < 0)
+    print(f"D+ = max(0, D): mean {statistics.mean(dp):.1f}; changes with a surplus (E > C): {sur} of {n}")
     print("\nDisagreements (|r1 - r2| >= 2), report them, do not average them away:")
     dis = [r["id"] for r in rows if abs(r["l1"] - r["l2"]) >= 2]
     print("    " + (", ".join(dis) if dis else "none"))
