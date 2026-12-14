@@ -3,9 +3,9 @@
 **UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding** — v0.2.0
 Felipe Antonio Abarzúa Herrera · independent researcher, Chile · ORCID [0009-0009-2060-8287](https://orcid.org/0009-0009-2060-8287) · felipe.abarzuah@gmail.com
 
-> Previous version: v0.1.0, *"UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"*, [10.5281/zenodo.25133223](https://doi.org/10.5281/zenodo.25133223). The DOI of v0.2.0 does not exist yet.
+> Previous version: v0.1.0, *"UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress"*, [10.5281/zenodo.25133223](https://doi.org/10.5281/zenodo.25133223). Current version v0.2.0: [10.5281/zenodo.25202780](https://doi.org/10.5281/zenodo.25202780). All versions: [10.5281/zenodo.25133222](https://doi.org/10.5281/zenodo.25133222).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133223.svg)](https://doi.org/10.5281/zenodo.25133223)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25202780.svg)](https://doi.org/10.5281/zenodo.25202780)
 
 **UMAI** (*Unit Metric AI*, originally *Unidad Métrica de Avance de IA*) is a **proposal for a standard unit, symbol `um`**, defined the way a metrological unit is (definition, realization, reference standard, traceability, uncertainty), to measure the gap between **AI progress** and **human understanding**. That gap is the **comprehension debt**. The idea is that the um should do for this gap what the centimetre does for length.
 
@@ -78,9 +78,9 @@ Version **v0.2.0** (14 December 2026). The human-rater pilot, rubric calibration
 
 ## How to cite
 
-> Abarzúa Herrera, F. A. *UMAI: A Unit Metric for Verifiable and Comprehensible AI Progress*, v0.1.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.25133223
+> Abarzúa Herrera, F. A. *UMAI: A Standard Unit for Measuring Comprehension Debt, the Gap Between AI Progress and Human Understanding*, v0.2.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.25202780
 >
-> (v0.2.0 is a draft; cite v0.1.0 until its own DOI is minted.)
+> (Previous version v0.1.0: https://doi.org/10.5281/zenodo.25133223.)
 
 ## Ethics
 

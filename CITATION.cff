@@ -9,13 +9,17 @@ authors:
     email: "felipe.abarzuah@gmail.com"
     affiliation: "Independent researcher, Chile"
 version: "0.2.0"
+doi: "10.5281/zenodo.25202780"
 date-released: "2026-12-14"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/epilefelipe/UMAI"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25202780"
+    description: "This version (v0.2.0)."
+  - type: doi
     value: "10.5281/zenodo.25133223"
-    description: "Previous version (v0.1.0). The DOI of v0.2.0 will be added once it is published."
+    description: "Previous version (v0.1.0)."
 keywords:
   - "comprehension debt"
   - "unit of measurement"
